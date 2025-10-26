@@ -1,0 +1,34 @@
+:root {
+  --vp-c-brand: #8c5cff;
+  --vp-c-brand-1: #8c5cff;
+  --vp-c-brand-light: #8c5cff;
+  --vp-font-family-base: "Geist", sans-serif;
+
+  --vp-c-border: #e7e7ee;
+  --vp-c-gutter: #e7e7ee;
+  --vp-c-divider: #e7e7ee;
+
+  --vp-c-bg: #fdfdfd;
+}
+
+.dark {
+  --vp-c-bg: #1a1b1e;
+  --vp-c-bg-alt: #222327;
+
+  --vp-c-text-1: #f0f0f0;
+  --vp-c-text-2: #f0f0f0;
+
+  --vp-c-border: #33353a;
+  --vp-c-gutter: #33353a;
+  --vp-c-divider: #33353a;
+}
+
+blockquote {
+  background-color: var(--vp-code-block-bg);
+  padding: 1em;
+  border-radius: 6px;
+}
+
+.vp-doc blockquote > p {
+  font-size: 14px;
+}

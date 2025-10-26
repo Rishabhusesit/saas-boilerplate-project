@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gray: var(--color-gray-500);
+  --color-gray-25: #f9fafb;
+  --color-gray-50: #f6f7f8;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  --background: hsl(224, 71%, 4%);
+  --foreground: hsl(213, 31%, 91%);
+  --muted: hsl(223, 47%, 11%);
+  --muted-foreground: hsl(215, 16%, 56%);
+  --popover: hsl(224, 71%, 4%);
+  --popover-foreground: hsl(213, 31%, 91%);
+  --card: hsl(224, 71%, 6%);
+  --card-foreground: hsl(213, 31%, 91%);
+
+  --input: hsl(216, 34%, 17%);
+
+  --primary: hsl(237, 100%, 67%);
+  --primary-foreground: hsl(213, 31%, 91%);
+  --secondary: hsl(223, 47%, 11%);
+  --secondary-foreground: hsl(213, 31%, 91%);
+  --accent: hsl(216, 34%, 17%);
+  --accent-foreground: hsl(213, 31%, 91%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(213, 31%, 91%);
+  --ring: hsl(237, 100%, 74%);
+}

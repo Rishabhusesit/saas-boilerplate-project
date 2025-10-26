@@ -1,0 +1,22 @@
+{
+  "name": "saas-pilot-doc",
+  "version": "1.0.0",
+  "description": "This is the documentation for the SaasPilot project.",
+  "main": "index.js",
+  "author": "Nabed Khan",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "tailwind": "npx @tailwindcss/cli -i ./docs/.vitepress/theme/main.css -o ./docs/.vitepress/theme/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@iconify/vue": "^4.3.0",
+    "@tailwindcss/vite": "^4.1.11",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.8.3",
+    "unplugin-icons": "^22.1.0",
+    "vitepress": "^1.6.3"
+  }
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaasPilot Documentation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 20px;
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .message {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .redirect-info {
+            font-size: 1em;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #4f46e5, #7c3aed);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+        }
+        
+        .countdown {
+            font-size: 0.9em;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🚀 SaasPilot</div>
+        <div class="message">Documentation Portal</div>
+        <div class="redirect-info">
+            <span class="loading"></span>
+            Automatically redirecting to documentation...
+        </div>
+        <div class="countdown" id="countdown">Redirecting in <span id="timer">1</span> second</div>
+        <br><br>
+        <a href="https://saas-pilot-docs.vercel.app/" class="btn" id="docButton">
+            📚 Open Documentation
+        </a>
+        <br><br>
+        <div style="font-size: 0.9em; opacity: 0.7; margin-top: 20px;">
+            If the documentation doesn't load automatically, click the button above
+        </div>
+    </div>
+
+    <script>
+        // Auto-redirect to documentation
+        let countdown = 1;
+        const timerElement = document.getElementById('timer');
+        const countdownElement = document.getElementById('countdown');
+        
+        // Update countdown timer
+        const updateTimer = () => {
+            timerElement.textContent = countdown;
+            countdown--;
+            
+            if (countdown < 0) {
+                // Navigate to the documentation link in same window
+                window.location.href = 'https://saas-pilot-docs.vercel.app/';
+                
+                // Update the UI to show redirect is happening
+                countdownElement.innerHTML = '✅ Redirecting to documentation...';
+                document.querySelector('.redirect-info').innerHTML = 
+                    '<span style="color: #10b981;">✅</span> Loading documentation...';
+                
+                // Focus on the button in case user wants to click again
+                document.getElementById('docButton').focus();
+            }
+        };
+        
+        // Start countdown
+        const interval = setInterval(() => {
+            updateTimer();
+            if (countdown < 0) {
+                clearInterval(interval);
+            }
+        }, 1000);
+        
+        // Also add click handler for manual button click
+        document.getElementById('docButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'https://saas-pilot-docs.vercel.app/';
+        });
+        
+        // Fallback: If user clicks anywhere on the page, open docs
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'A') {
+                window.location.href = 'https://saas-pilot-docs.vercel.app/';
+            }
+        });
+    </script>
+</body>
+</html>
